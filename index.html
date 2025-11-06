@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Snake</title>
+  <style>
+    /* prettier theme */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+    :root{
+      --bg-top:#0b1220;
+      --bg-bottom:#071018;
+      --panel: rgba(255,255,255,0.04);
+      --accent: #76ff03;
+      --food: #ff5252;
+      --text: #e6eef8;
+    }
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,var(--bg-top),var(--bg-bottom));color:var(--text);display:flex;align-items:center;justify-content:center}
+    .wrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px}
+    canvas#c {
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(2,6,23,0.8), inset 0 1px 0 rgba(255,255,255,0.02);
+      image-rendering: pixelated;
+      background: transparent;
+    }
+    .info{display:flex;gap:12px;align-items:center}
+    #score { font-weight:600; font-size:18px; padding:6px 10px; background:var(--panel); border-radius:8px; color:var(--text); }
+    button{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);color:var(--text);padding:6px 10px;border-radius:8px;cursor:pointer}
+    .hint{opacity:.85;font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- canvas size matches values used in script.js (600x400) -->
+    <canvas id="c" width="600" height="400"></canvas>
+
+    <div class="info">
+      <div>Score: <span id="score">0</span></div>
+      <button id="restart">Restart</button>
+      <div class="hint">Arrows / WASD to play · Space to pause</div>
+    </div>
+  </div>
+
+  <!-- load your script (script.js) -->
+  <script src="./script.js"></script>
+</body>
+</html>
